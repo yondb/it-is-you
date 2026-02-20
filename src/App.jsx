@@ -7,6 +7,12 @@ import DarkTriadResults from './components/Test/DarkTriadResults'
 import StrengthsResults from './components/Test/StrengthsResults'
 import CareerResults from './components/Test/CareerResults'
 import ValuesResults from './components/Test/ValuesResults'
+import HexacoChartPage from './components/Test/HexacoChartPage'
+import EnneagramChartPage from './components/Test/EnneagramChartPage'
+import CareerChartPage from './components/Test/CareerChartPage'
+import ValuesChartPage from './components/Test/ValuesChartPage'
+import StrengthsChartPage from './components/Test/StrengthsChartPage'
+import DarkTriadChartPage from './components/Test/DarkTriadChartPage'
 import Settings from './components/Settings/Settings'
 import CharacterSheet from './components/CharacterSheet/CharacterSheet'
 import { supabase, onAuthStateChange } from './lib/supabaseClient'
@@ -214,6 +220,36 @@ function App() {
     }
     
     return <ValuesResults />
+  }
+
+  // Handle /test/[type]/chart routes — single chart per test
+  const chartRoutes = {
+    '/test/hexaco/chart':     HexacoChartPage,
+    '/test/enneagram/chart':  EnneagramChartPage,
+    '/test/career/chart':     CareerChartPage,
+    '/test/values/chart':     ValuesChartPage,
+    '/test/strengths/chart':  StrengthsChartPage,
+    '/test/dark-triad/chart': DarkTriadChartPage,
+  };
+
+  const chartKey = Object.keys(chartRoutes).find(
+    k => currentRoute === k || currentRoute === k + '/'
+  );
+
+  if (chartKey) {
+    if (loading) {
+      return (
+        <div className="min-h-screen bg-bg-main flex items-center justify-center">
+          <div className="text-center">
+            <div className="w-12 h-12 border-4 border-brand-primary/30 border-t-brand-primary rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-text-muted">Ładowanie...</p>
+          </div>
+        </div>
+      )
+    }
+    if (!user) { window.location.href = '/auth'; return null; }
+    const ChartComponent = chartRoutes[chartKey];
+    return <ChartComponent />
   }
 
   // Handle /character and /character-sheet routes
