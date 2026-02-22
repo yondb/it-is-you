@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/assessment", "destination": "/app.html" },
     { "source": "/character-sheet", "destination": "/app.html" },
     { "source": "/user-profile-tests", "destination": "/user-profile-tests.html" },
     { "source": "/auth/:path*", "destination": "/app.html" },
